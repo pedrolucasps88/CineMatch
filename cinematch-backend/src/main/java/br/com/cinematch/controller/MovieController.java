@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import br.com.cinematch.dto.MovieResponseDTO;
 import br.com.cinematch.model.Movie;
 import br.com.cinematch.service.MovieService;
 
@@ -19,13 +20,27 @@ public class MovieController {
         this.service = service;
     }
 
+     private MovieResponseDTO convertToResponse(Movie movie) {
+        return new MovieResponseDTO(
+            movie.getId(),
+            movie.getImdbId(),
+            movie.getTitle(),
+            movie.getYear(),
+            movie.getType(),
+            movie.getGenre(),
+            movie.getPlot(),
+            movie.getPosterUrl(),
+            movie.getImdbRating()
+        );
+    }
+
     @GetMapping
     public ResponseEntity<List<Movie>> getAllMovies() {
         return ResponseEntity.ok(service.getAllMovies());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Movie> getMovieById(@PathVariable Long id) {
+    public ResponseEntity<MovieResponseDTO> getMovieById(@PathVariable Long id) {
 
         Movie movie = service.getMovieById(id);
 
@@ -33,11 +48,11 @@ public class MovieController {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(movie);
+        return ResponseEntity.ok(convertToResponse(movie));
     }
 
     @GetMapping("/imdb/{imdbId}")
-    public ResponseEntity<Movie> getMovieByImdbId(
+    public ResponseEntity<MovieResponseDTO> getMovieByImdbId(
             @PathVariable String imdbId) {
 
         Movie movie = service.getMovieByImdbId(imdbId);
@@ -46,14 +61,15 @@ public class MovieController {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(movie);
+        return ResponseEntity.ok(convertToResponse(movie));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<Movie>> searchMovies(
+    public ResponseEntity<List<MovieResponseDTO>> searchMovies(
             @RequestParam String title) {
 
-        return ResponseEntity.ok(service.searchMoviesByTitle(title));
+        return ResponseEntity.ok(service.searchMoviesByTitle(title).stream()
+        .map(m-> convertToResponse(m)).toList());
     }
 
     @DeleteMapping("/{id}")

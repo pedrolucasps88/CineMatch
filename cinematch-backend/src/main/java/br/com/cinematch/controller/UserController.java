@@ -3,6 +3,9 @@ package br.com.cinematch.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.cinematch.dto.RegisterUserRequest;
+import br.com.cinematch.dto.UpdateUserRequest;
+import br.com.cinematch.dto.UserResponseDTO;
 import br.com.cinematch.model.User;
 import br.com.cinematch.service.UserService;
 
@@ -25,30 +28,8 @@ public class UserController {
         this.service = service;
     }
 
-    public record RegisterRequest(
-    String name,
-    String email,
-    String password,
-    String bio,
-    String pictureUrl
-    ) {}
-
-    public record UpdateUserRequest(
-        String name,
-        String bio,
-        String pictureUrl
-    ) {}
-
-    public record UserResponse(
-    Long id,
-    String name,
-    String email,
-    String bio,
-    String pictureUrl
-    ) {}
-
-    private UserResponse convertToResponse(User user) {
-        return new UserResponse(
+    private UserResponseDTO convertToResponse(User user) {
+        return new UserResponseDTO(
             user.getId(),
             user.getName(),
             user.getEmail(),
@@ -58,7 +39,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> registerUser(@RequestBody RegisterRequest request) {
+    public ResponseEntity<Void> registerUser(@RequestBody RegisterUserRequest request) {
         
         boolean success = service.registerUser(
             request.name(),
@@ -76,7 +57,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse>getUserById(@PathVariable Long id){
+    public ResponseEntity<UserResponseDTO>getUserById(@PathVariable Long id){
         User user = service.getUserById(id);
         if (user == null) {
         return ResponseEntity.notFound().build();
@@ -87,7 +68,7 @@ public class UserController {
 
 
     @GetMapping("/email/{email}")
-    public ResponseEntity<UserResponse>getUserByEmail(@PathVariable String email){
+    public ResponseEntity<UserResponseDTO>getUserByEmail(@PathVariable String email){
         User user = service.getUserByEmail(email);
         if (user == null) {
         return ResponseEntity.notFound().build();

@@ -5,7 +5,8 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import br.com.cinematch.dto.WatchlistItemResponseDTO;
+import br.com.cinematch.dto.WatchlistItemRequest;
 import br.com.cinematch.model.WatchlistItem;
 import br.com.cinematch.service.WatchlistItemService;
 
@@ -19,11 +20,20 @@ public class WatchlistItemController {
         this.service = service;
     }
 
-    public record WatchlistRequest(Long userId, Long movieId) {}
+    private WatchlistItemResponseDTO convertToResponse(WatchlistItem item) {
+        return new WatchlistItemResponseDTO(
+            item.getId(),
+            item.getMovie().getId(),
+            item.getMovie().getTitle(),
+            item.getMovie().getImdbId(),
+            item.getAddedAt(),
+            item.isWatched()
+        );
+    }
 
     @PostMapping
     public ResponseEntity<Void> addToWatchlist(
-            @RequestBody WatchlistRequest request) {
+            @RequestBody WatchlistItemRequest request) {
 
         boolean success = service.addToWatchlist(
             request.userId(),
@@ -38,10 +48,11 @@ public class WatchlistItemController {
     }
 
     @GetMapping("/{userId}")
-    public ResponseEntity<List<WatchlistItem>> getUserWatchlist(
+    public ResponseEntity<List<WatchlistItemResponseDTO>> getUserWatchlist(
             @PathVariable Long userId) {
 
-        return ResponseEntity.ok(service.getUserWatchlist(userId));
+        return ResponseEntity.ok(service.getUserWatchlist(userId).stream()
+        .map(w-> convertToResponse(w)).toList());
     }
 
     @PutMapping("/{userId}/{movieId}/watched")

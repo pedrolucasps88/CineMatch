@@ -6,6 +6,8 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import br.com.cinematch.dto.PreferenceRequest;
+import br.com.cinematch.dto.PreferenceResponseDTO;
 import br.com.cinematch.model.UserPreference;
 import br.com.cinematch.service.UserPreferenceService;
 
@@ -19,11 +21,14 @@ public class UserPreferenceController {
         this.service = service;
     }
 
-    public record PreferenceRequest(
-        Long userId,
-        String genre,
-        int weight
-    ) {}
+    private PreferenceResponseDTO convertToResponse(UserPreference preference) {
+        return new PreferenceResponseDTO(
+            preference.getId(),
+            preference.getUser().getId(),
+            preference.getGenre(),
+            preference.getPreferenceWeight()
+        );
+    }
 
     @PostMapping
     public ResponseEntity<Void> addPreference(
@@ -43,10 +48,11 @@ public class UserPreferenceController {
     }
 
     @GetMapping("/{userId}")
-    public ResponseEntity<List<UserPreference>> getUserPreferences(
+    public ResponseEntity<List<PreferenceResponseDTO>> getUserPreferences(
             @PathVariable Long userId) {
 
-        return ResponseEntity.ok(service.getUserPreferences(userId));
+        return ResponseEntity.ok(service.getUserPreferences(userId).stream()
+        .map(p-> convertToResponse(p)).toList());
     }
 
     @PutMapping("/{userId}")

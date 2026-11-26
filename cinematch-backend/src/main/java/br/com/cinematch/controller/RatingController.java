@@ -6,8 +6,9 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import br.com.cinematch.dto.RatingRequest;
+import br.com.cinematch.dto.RatingResponseDTO;
 import br.com.cinematch.model.Rating;
-import br.com.cinematch.model.RatingType;
 import br.com.cinematch.service.RatingService;
 
 @RestController
@@ -20,11 +21,17 @@ public class RatingController {
         this.service = service;
     }
 
-    public record RatingRequest(
-        Long userId,
-        Long movieId,
-        RatingType type
-    ) {}
+    private RatingResponseDTO convertToResponse(Rating rating) {
+        return new RatingResponseDTO(
+            rating.getId(),
+            rating.getUser().getId(),
+            rating.getMovie().getId(),
+            rating.getMovie().getTitle(),
+            rating.getType(),
+            rating.getCreatedAt()
+
+        );
+    }
 
     @PostMapping
     public ResponseEntity<Void> rateMovie(
@@ -44,21 +51,23 @@ public class RatingController {
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Rating>> getUserRatings(
+    public ResponseEntity<List<RatingResponseDTO>> getUserRatings(
             @PathVariable Long userId) {
 
-        return ResponseEntity.ok(service.getUserRatings(userId));
+        return ResponseEntity.ok(service.getUserRatings(userId).stream()
+        .map(r-> convertToResponse(r)).toList());
     }
 
     @GetMapping("/movie/{movieId}")
-    public ResponseEntity<List<Rating>> getMovieRatings(
+    public ResponseEntity<List<RatingResponseDTO>> getMovieRatings(
             @PathVariable Long movieId) {
 
-        return ResponseEntity.ok(service.getMovieRatings(movieId));
+        return ResponseEntity.ok(service.getMovieRatings(movieId).stream()
+        .map(r-> convertToResponse(r)).toList());
     }
 
     @GetMapping("/user/{userId}/movie/{movieId}")
-    public ResponseEntity<Rating> getUserRatingForMovie(
+    public ResponseEntity<RatingResponseDTO> getUserRatingForMovie(
             @PathVariable Long userId,
             @PathVariable Long movieId) {
 
@@ -68,7 +77,7 @@ public class RatingController {
             return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(rating);
+        return ResponseEntity.ok(convertToResponse(rating));
     }
 
     @DeleteMapping("/user/{userId}/movie/{movieId}")
