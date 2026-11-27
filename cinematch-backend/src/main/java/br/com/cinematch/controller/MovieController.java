@@ -23,20 +23,21 @@ public class MovieController {
      private MovieResponseDTO convertToResponse(Movie movie) {
         return new MovieResponseDTO(
             movie.getId(),
-            movie.getImdbId(),
+            movie.getTmdbId(),
             movie.getTitle(),
             movie.getYear(),
             movie.getType(),
             movie.getGenre(),
             movie.getPlot(),
             movie.getPosterUrl(),
-            movie.getImdbRating()
+            movie.getVoteAverage()
         );
     }
 
     @GetMapping
-    public ResponseEntity<List<Movie>> getAllMovies() {
-        return ResponseEntity.ok(service.getAllMovies());
+    public ResponseEntity<List<MovieResponseDTO>> getAllMovies() {
+        return ResponseEntity.ok(service.getAllMovies().stream()
+        .map(r-> convertToResponse(r)).toList());
     }
 
     @GetMapping("/{id}")
@@ -51,11 +52,11 @@ public class MovieController {
         return ResponseEntity.ok(convertToResponse(movie));
     }
 
-    @GetMapping("/imdb/{imdbId}")
-    public ResponseEntity<MovieResponseDTO> getMovieByImdbId(
-            @PathVariable String imdbId) {
+    @GetMapping("/tmdb/{tmdbId}")
+    public ResponseEntity<MovieResponseDTO> getMovieByTmdbId(
+            @PathVariable Long imdbId) {
 
-        Movie movie = service.getMovieByImdbId(imdbId);
+        Movie movie = service.getMovieByTmdbId(imdbId);
 
         if (movie == null) {
             return ResponseEntity.notFound().build();
@@ -64,7 +65,7 @@ public class MovieController {
         return ResponseEntity.ok(convertToResponse(movie));
     }
 
-    @GetMapping("/search")
+    @GetMapping("catalog/search")
     public ResponseEntity<List<MovieResponseDTO>> searchMovies(
             @RequestParam String title) {
 

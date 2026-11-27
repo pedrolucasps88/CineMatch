@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Service;
+
 import br.com.cinematch.model.Movie;
 import br.com.cinematch.model.Rating;
 import br.com.cinematch.model.RatingType;
@@ -13,6 +15,7 @@ import br.com.cinematch.repository.MovieRepository;
 import br.com.cinematch.repository.RatingRepository;
 import br.com.cinematch.repository.UserRepository;
 
+@Service 
 public class RatingService {
     private final RatingRepository repository;
     private final UserRepository userRepository;

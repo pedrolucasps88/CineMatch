@@ -25,7 +25,7 @@ public class WatchlistItemController {
             item.getId(),
             item.getMovie().getId(),
             item.getMovie().getTitle(),
-            item.getMovie().getImdbId(),
+            item.getMovie().getTmdbId(),
             item.getAddedAt(),
             item.isWatched()
         );

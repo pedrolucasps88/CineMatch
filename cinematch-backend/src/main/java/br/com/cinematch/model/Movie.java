@@ -6,8 +6,8 @@ public class Movie {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(unique = true)
-    private String imdbId;
+    @Column(unique = true, nullable = false)
+    private Long tmdbId;
     private String title;
     private String year;
     @Enumerated(EnumType.STRING)
@@ -15,7 +15,7 @@ public class Movie {
     private String genre;
     private String plot;
     private String posterUrl;
-    private String imdbRating;
+    private Double voteAverage;
 
     public Movie(){}
 
@@ -27,12 +27,20 @@ public class Movie {
         this.id = id;
     }
 
-    public String getImdbId() {
-        return imdbId;
+    public Long getTmdbId() {
+        return tmdbId;
     }
 
-    public void setImdbId(String imdbId) {
-        this.imdbId = imdbId;
+    public void setTmdbId(Long tmdbId) {
+        this.tmdbId = tmdbId;
+    }
+
+    public Double getVoteAverage() {
+        return voteAverage;
+    }
+
+    public void setVoteAverage(Double voteAverage) {
+        this.voteAverage = voteAverage;
     }
 
     public String getTitle() {
@@ -82,14 +90,5 @@ public class Movie {
     public void setPosterUrl(String posterUrl) {
         this.posterUrl = posterUrl;
     }
-
-    public String getImdbRating() {
-        return imdbRating;
-    }
-
-    public void setImdbRating(String imdbRating) {
-        this.imdbRating = imdbRating;
-    }
-    
 
 }

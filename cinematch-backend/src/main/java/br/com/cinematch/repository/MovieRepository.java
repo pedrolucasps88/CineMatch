@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import br.com.cinematch.model.Movie;
 
 public interface MovieRepository extends JpaRepository<Movie,Long>{
-    Optional<Movie> findByImdbId(String imdbId);
+    Optional<Movie> findByTmdbId(Long tmdbId);
+    boolean existsByTmdbId(Long tmdbId);
     List<Movie> findByTitleContainingIgnoreCase(String title);
-    Boolean existsByImdbId(String imdbId);
 }

@@ -6,7 +6,7 @@ public record WatchlistItemResponseDTO(
     Long id,
     Long movieId,
     String movieTitle,
-    String imdbId,
+    Long tmdbId,
     LocalDateTime addedAt,
     boolean watched
 ) {}

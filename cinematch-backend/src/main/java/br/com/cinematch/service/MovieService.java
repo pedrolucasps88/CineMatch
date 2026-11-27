@@ -32,17 +32,17 @@ public class MovieService {
         }
     }
 
-    public Movie getMovieByImdbId(String imdbId) {
-        if (imdbId == null || imdbId.isBlank()) {
+    public Movie getMovieByTmdbId(Long tmdbId) {
+        if (tmdbId == null) {
             return null;
         }
 
-        Optional<Movie> movie = repository.findByImdbId(imdbId.trim());
+        Optional<Movie> movie = repository.findByTmdbId(tmdbId);
 
         if (movie.isPresent()) {
             return movie.get();
         } else {
-            System.out.println("IMDb ID not found");
+            System.out.println("TMDB ID not found");
             return null;
         }
     }

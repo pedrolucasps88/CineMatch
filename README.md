@@ -133,9 +133,16 @@ The following technologies have been selected for the project.
 - **CSS3** — Styling and visual presentation.
 - **JavaScript** — Client-side behavior and backend communication.
 
+
 ### External Services
 
-- **OMDb API** — External source of movie and TV show information, including posters, descriptions, release years, and other available metadata.
+- **TMDB API** — External source of movie and TV show information, including posters, descriptions, release dates, genres, ratings, and discovery capabilities.
+
+### TMDB Attribution
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+Movie and TV show data is provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
 ### Development Tools
 
@@ -203,15 +210,15 @@ Its interface and integration with the backend will be developed incrementally.
 
 ### 4. Environment Configuration
 
-External API credentials will be managed through environment variables or local configuration files excluded from version control.
+External API credentials are managed through environment variables or local configuration files excluded from version control.
 
-For example, the planned OMDb integration will use:
+The TMDB integration uses the following environment variable:
 
 ```text
-OMDB_API_KEY=your_api_key
+TMDB_READ_ACCESS_TOKEN=your_read_access_token
 ```
 
-Never commit private API keys, passwords, or other sensitive credentials to the repository.
+Never commit private API keys, access tokens, passwords, or other sensitive credentials to the repository.
 
 ## 🗺️ Development Roadmap
 
@@ -220,10 +227,10 @@ Development is organized incrementally, prioritizing the functionality required 
 | Stage | Main Objective | Status |
 |---|---|---|
 | 1 | Requirements, repository, and initial architecture | Completed |
-| 2 | Spring Boot environment and project structure | In Progress |
-| 3 | Database configuration and backend persistence | Planned |
-| 4 | User registration and authentication | Planned |
-| 5 | OMDb API integration and title search | Planned |
+| 2 | Spring Boot environment and project structure | Completed |
+| 3 | Database configuration and backend persistence | Completed |
+| 4 | User registration and authentication | In Progress |
+| 5 | TMDB API integration and movie/TV show discovery | In Progress |
 | 6 | Frontend development and backend integration | Planned |
 | 7 | Evaluation system and recommendation logic | Planned |
 | 8 | Personal watchlist | Planned |
@@ -242,6 +249,9 @@ The repository and initial backend environment have been established, and the im
 Core application features, database integration, external API communication, and the frontend are still under development.
 
 This README will be updated as the project evolves, reflecting architectural decisions, implemented functionality, setup instructions, and future improvements.
+
+CineMatch uses the TMDB API as its external source of movie and TV show information, supporting title search, genre-based discovery, and detailed title information.
+
 
 ---
 

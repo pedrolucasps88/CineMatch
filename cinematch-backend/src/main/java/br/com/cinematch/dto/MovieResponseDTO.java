@@ -4,12 +4,12 @@ import br.com.cinematch.model.MediaType;
 
 public record MovieResponseDTO(
     Long id,
-    String imdbId,
+    Long tmdbId,
     String title,
     String year,
     MediaType type,
     String genre,
     String plot,
     String posterUrl,
-    String imdbRating
+    Double voteAverage
 ) {}
