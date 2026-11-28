@@ -21,7 +21,6 @@ public class TmdbService {
         this.tmdbRestClient = tmdbRestClient;
     }
 
-    // Search movies by title
     public TmdbSearchResponse searchMovies(String query, int page) {
 
         return tmdbRestClient.get()
@@ -35,7 +34,6 @@ public class TmdbService {
                 .body(TmdbSearchResponse.class);
     }
 
-    // Search series by title
     public TmdbSearchResponse searchSeries(String query, int page) {
 
         return tmdbRestClient.get()
@@ -49,7 +47,6 @@ public class TmdbService {
                 .body(TmdbSearchResponse.class);
     }
 
-    // Discover movies using genre IDs
     public TmdbSearchResponse discoverMovies(
             List<Long> genreIds, int page) {
 
@@ -74,7 +71,6 @@ public class TmdbService {
                 .body(TmdbSearchResponse.class);
     }
 
-    // Discover series using genre IDs
     public TmdbSearchResponse discoverSeries(
             List<Long> genreIds, int page) {
 
@@ -98,21 +94,17 @@ public class TmdbService {
                 .body(TmdbSearchResponse.class);
     }
 
-    // Get details of a movie or series
     public TmdbMovieDetails getDetails(
-            MediaType type, Long tmdbId) {
+        MediaType type, Long tmdbId) {
 
-        String endpoint = type == MediaType.MOVIE
-                ? "/movie/{id}"
-                : "/tv/{id}";
+        String endpoint = type == MediaType.MOVIE? "/movie/{id}": "/tv/{id}";
 
         return tmdbRestClient.get()
-                .uri(endpoint, tmdbId)
-                .retrieve()
-                .body(TmdbMovieDetails.class);
+            .uri(endpoint + "?language=pt-BR", tmdbId)
+            .retrieve()
+            .body(TmdbMovieDetails.class);
     }
 
-    // Get available genres for movies or series
     public TmdbGenreResponse getGenres(MediaType type) {
 
         String endpoint = type == MediaType.MOVIE
@@ -128,7 +120,6 @@ public class TmdbService {
                 .body(TmdbGenreResponse.class);
     }
 
-    // Convert genre IDs into the format expected by TMDB
     private String buildGenreFilter(List<Long> genreIds) {
 
         if (genreIds == null || genreIds.isEmpty()) {
