@@ -9,6 +9,8 @@ import br.com.cinematch.model.UserPreference;
 
 public interface UserPreferenceRepository extends JpaRepository<UserPreference,Long>{
     List<UserPreference> findByUserId(Long userId);
-    Optional<UserPreference> findByUserIdAndGenre(Long userId,String genre);
+    Optional<UserPreference> findByUserIdAndTmdbGenreId(Long userId, Integer tmdbGenreId);
+    boolean existsByUserIdAndTmdbGenreId(
+    Long userId, Integer tmdbGenreId);
 
 }

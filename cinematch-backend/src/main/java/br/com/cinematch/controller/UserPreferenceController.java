@@ -8,8 +8,10 @@ import org.springframework.web.bind.annotation.*;
 
 import br.com.cinematch.dto.PreferenceRequest;
 import br.com.cinematch.dto.PreferenceResponseDTO;
+import br.com.cinematch.dto.UpdatePreferenceRequest;
 import br.com.cinematch.model.UserPreference;
 import br.com.cinematch.service.UserPreferenceService;
+import br.com.cinematch.dto.BulkPreferenceRequest;
 
 @RestController
 @RequestMapping("/api/preferences")
@@ -25,7 +27,9 @@ public class UserPreferenceController {
         return new PreferenceResponseDTO(
             preference.getId(),
             preference.getUser().getId(),
+            preference.getTmdbGenreId(),
             preference.getGenre(),
+            preference.getInitialWeight(),
             preference.getPreferenceWeight()
         );
     }
@@ -36,9 +40,23 @@ public class UserPreferenceController {
 
         boolean success = service.addPreference(
             request.userId(),
+            request.tmdbGenreId(),
             request.genre(),
-            request.weight()
+            request.initialWeight()
         );
+
+        if (!success) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        return ResponseEntity.status(201).build();
+    }
+
+    @PostMapping("/bulk")
+    public ResponseEntity<Void> addPreferences(
+            @RequestBody BulkPreferenceRequest request) {
+
+        boolean success = service.addPreferences(request);
 
         if (!success) {
             return ResponseEntity.badRequest().build();
@@ -58,13 +76,12 @@ public class UserPreferenceController {
     @PutMapping("/{userId}")
     public ResponseEntity<Void> updatePreferenceWeight(
             @PathVariable Long userId,
-            @RequestBody PreferenceRequest request) {
+            @RequestBody UpdatePreferenceRequest request) {
 
         boolean success = service.updatePreferenceWeight(
             userId,
-            request.genre(),
-            request.weight()
-        );
+            request.tmdbGenreId(),
+            request.preferenceWeight());
 
         if (!success) {
             return ResponseEntity.notFound().build();
@@ -73,12 +90,12 @@ public class UserPreferenceController {
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{userId}/{genre}")
+    @DeleteMapping("/{userId}/{tmdbGenreId}")
     public ResponseEntity<Void> deletePreference(
             @PathVariable Long userId,
-            @PathVariable String genre) {
+            @PathVariable Integer tmdbGenreId) {
 
-        boolean deleted = service.deletePreference(userId, genre);
+        boolean deleted = service.deletePreference(userId, tmdbGenreId);
 
         if (!deleted) {
             return ResponseEntity.notFound().build();

@@ -6,11 +6,15 @@ public class UserPreference {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @ManyToOne 
+    @ManyToOne(optional = false) 
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+    @Column(name="tmdb_genre_id")
+    private Integer tmdbGenreId;
+    @Column(nullable=false)
     private String genre;
-    private int preferenceWeight;
+    private Integer initialWeight;
+    private Integer preferenceWeight;
 
     public UserPreference(){}
 
@@ -37,6 +41,22 @@ public class UserPreference {
     }
     public void setPreferenceWeight(int preferenceWeight) {
         this.preferenceWeight = preferenceWeight;
+    }
+
+    public Integer getTmdbGenreId() {
+        return tmdbGenreId;
+    }
+
+    public void setTmdbGenreId(Integer tmdbGenreId) {
+        this.tmdbGenreId = tmdbGenreId;
+    }
+
+    public Integer getInitialWeight() {
+        return initialWeight;
+    }
+
+    public void setInitialWeight(Integer initialWeight) {
+        this.initialWeight = initialWeight;
     }
 
     
