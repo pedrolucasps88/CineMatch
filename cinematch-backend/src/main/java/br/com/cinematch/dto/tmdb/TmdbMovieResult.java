@@ -21,7 +21,7 @@ public record TmdbMovieResult(
     String firstAirDate,
 
     @JsonProperty("genre_ids")
-    List<Long> genreIds,
+    List<Integer> genreIds,
 
     @JsonProperty("vote_average")
     Double voteAverage

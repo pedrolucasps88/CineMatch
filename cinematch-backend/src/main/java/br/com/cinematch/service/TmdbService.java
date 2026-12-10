@@ -48,7 +48,7 @@ public class TmdbService {
     }
 
     public TmdbSearchResponse discoverMovies(
-            List<Long> genreIds, int page) {
+            List<Integer> genreIds, int page) {
 
         String genres = buildGenreFilter(genreIds);
 
@@ -72,7 +72,7 @@ public class TmdbService {
     }
 
     public TmdbSearchResponse discoverSeries(
-            List<Long> genreIds, int page) {
+            List<Integer> genreIds, int page) {
 
         String genres = buildGenreFilter(genreIds);
 
@@ -120,7 +120,7 @@ public class TmdbService {
                 .body(TmdbGenreResponse.class);
     }
 
-    private String buildGenreFilter(List<Long> genreIds) {
+    private String buildGenreFilter(List<Integer> genreIds) {
 
         if (genreIds == null || genreIds.isEmpty()) {
             return "";

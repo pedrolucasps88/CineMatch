@@ -116,7 +116,7 @@ public class TmdbController {
 
     @GetMapping("/discover/movies")
     public ResponseEntity<TmdbSearchResponse> discoverMovies(
-            @RequestParam(required = false) List<Long> genres,
+            @RequestParam(required = false) List<Integer> genres,
             @RequestParam(defaultValue = "1") int page) {
 
         if (page < 1) {
@@ -130,7 +130,7 @@ public class TmdbController {
 
     @GetMapping("/discover/series")
     public ResponseEntity<TmdbSearchResponse> discoverSeries(
-            @RequestParam(required = false) List<Long> genres,
+            @RequestParam(required = false) List<Integer> genres,
             @RequestParam(defaultValue = "1") int page) {
 
         if (page < 1) {
