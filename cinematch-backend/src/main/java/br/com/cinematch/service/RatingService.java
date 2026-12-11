@@ -7,11 +7,11 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import br.com.cinematch.dto.RecommendationResponseDTO;
 import br.com.cinematch.model.Movie;
 import br.com.cinematch.model.Rating;
 import br.com.cinematch.model.RatingType;
 import br.com.cinematch.model.User;
-import br.com.cinematch.repository.MovieRepository;
 import br.com.cinematch.repository.RatingRepository;
 import br.com.cinematch.repository.UserRepository;
 
@@ -19,34 +19,46 @@ import br.com.cinematch.repository.UserRepository;
 public class RatingService {
     private final RatingRepository repository;
     private final UserRepository userRepository;
-    private final MovieRepository movieRepository;
+    private final MovieService movieService;
+    private final WatchlistItemService watchlistItemService;
 
     public RatingService(
             RatingRepository repository,
             UserRepository userRepository,
-            MovieRepository movieRepository) {
+            MovieService movieService,
+            WatchlistItemService watchlistItemService) {
 
         this.repository = repository;
         this.userRepository = userRepository;
-        this.movieRepository = movieRepository;
+        this.movieService = movieService;
+        this.watchlistItemService = watchlistItemService;
     }
 
-    public boolean rateMovie(Long userId, Long movieId, RatingType type) {
+    public boolean rateContent(
+            Long userId,
+            RecommendationResponseDTO content,
+            RatingType type) {
 
-        if (userId == null || movieId == null || type == null) {
+        if (userId == null || content == null || type == null) {
             return false;
         }
 
         Optional<User> user = userRepository.findById(userId);
-        Optional<Movie> movie = movieRepository.findById(movieId);
 
-        if (!user.isPresent() || !movie.isPresent()) {
-            System.out.println("User or movie not found");
+        if (user.isEmpty()) {
             return false;
         }
 
+        // Find the content in the database or save it.
+        Movie movie = movieService.getOrCreateMovie(content);
+
+        if (movie == null) {
+            return false;
+        }
+
+        // Check whether this user has already rated this content.
         Optional<Rating> rating =
-                repository.findByUserIdAndMovieId(userId, movieId);
+                repository.findByUserIdAndMovieId(userId, movie.getId());
 
         if (rating.isPresent()) {
             Rating existingRating = rating.get();
@@ -56,11 +68,14 @@ public class RatingService {
         } else {
             Rating newRating = new Rating(
                     user.get(),
-                    movie.get(),
+                    movie,
                     type
             );
 
             repository.save(newRating);
+            if (type == RatingType.LIKE) {
+                watchlistItemService.addToWatchlist(userId, content);
+            }
         }
 
         return true;

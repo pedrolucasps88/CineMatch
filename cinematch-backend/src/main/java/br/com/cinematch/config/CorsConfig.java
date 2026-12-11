@@ -18,6 +18,8 @@ public class CorsConfig implements WebMvcConfigurer {
             .allowedMethods(
                 "GET", "POST", "PUT", "DELETE", "OPTIONS"
             )
-            .allowedHeaders("*");
+            .allowedHeaders("*")
+            .allowCredentials(false)
+            .maxAge(3600);
     }
 }

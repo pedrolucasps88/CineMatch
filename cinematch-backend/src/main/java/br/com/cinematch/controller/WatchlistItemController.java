@@ -37,8 +37,8 @@ public class WatchlistItemController {
 
         boolean success = service.addToWatchlist(
             request.userId(),
-            request.movieId()
-        );
+            request.content()
+            );
 
         if (!success) {
             return ResponseEntity.badRequest().build();

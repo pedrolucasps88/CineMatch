@@ -124,7 +124,7 @@ The following technologies have been selected for the project.
 - **Spring Boot 4.1.2** — Backend application framework.
 - **Spring Web** — REST API development.
 - **Maven** — Dependency management and build automation.
-- **Spring Data JPA / Hibernate** — Object-relational mapping (planned).
+- **Spring Data JPA / Hibernate** — Object-relational mapping and database persistence.
 - **SQLite** — Relational database for the initial MVP.
 
 ### Frontend
@@ -229,29 +229,36 @@ Development is organized incrementally, prioritizing the functionality required 
 | 1 | Requirements, repository, and initial architecture | Completed |
 | 2 | Spring Boot environment and project structure | Completed |
 | 3 | Database configuration and backend persistence | Completed |
-| 4 | User registration and authentication | In Progress |
-| 5 | TMDB API integration and movie/TV show discovery | In Progress |
-| 6 | Frontend development and backend integration | Planned |
-| 7 | Evaluation system and recommendation logic | Planned |
-| 8 | Personal watchlist | Planned |
-| 9 | Testing, improvements, and MVP completion | Planned |
+| 4 | User registration and preference management | Completed |
+| 5 | TMDB API integration and movie/TV show discovery | Completed |
+| 6 | Personalized movie and TV show recommendation system | Completed |
+| 7 | Rating system (LIKE/DISLIKE) and personal watchlist | Completed |
+| 8 | Frontend development and backend integration | In Progress |
+| 9 | Authentication, testing, improvements, and MVP completion | Planned |
 
 The roadmap is a working reference rather than a fixed development sequence. Tasks and priorities may change as implementation progresses.
 
 ## 📊 Project Status
 
-<sub>Early development — MVP implementation in progress.</sub>
+<sub>Backend core implemented — frontend development starting.</sub>
 
-CineMatch is currently in its initial development phase.
+CineMatch has completed its initial backend implementation.
 
-The repository and initial backend environment have been established, and the implementation is progressing toward the first functional version.
+The backend currently includes:
 
-Core application features, database integration, external API communication, and the frontend are still under development.
+- User registration and genre preference management.
+- TMDB integration for movie and TV show discovery.
+- Personalized recommendations based on user preferences and content ratings.
+- LIKE/DISLIKE evaluation system.
+- Automatic content persistence when users rate titles or add them to their watchlist.
+- Personal watchlist management, including watched status.
+- SQLite database integration.
+
+The next development stage focuses on building the frontend and connecting it to the existing REST API.
+
+Authentication, interface improvements, integration testing, and additional features will be addressed as development progresses.
 
 This README will be updated as the project evolves, reflecting architectural decisions, implemented functionality, setup instructions, and future improvements.
-
-CineMatch uses the TMDB API as its external source of movie and TV show information, supporting title search, genre-based discovery, and detailed title information.
-
 
 ---
 

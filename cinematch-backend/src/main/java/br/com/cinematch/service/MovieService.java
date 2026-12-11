@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import br.com.cinematch.dto.RecommendationResponseDTO;
 import br.com.cinematch.model.Movie;
 import br.com.cinematch.repository.MovieRepository;
 
@@ -76,6 +77,39 @@ public class MovieService {
         repository.deleteById(id);
         System.out.println("Movie deleted");
         return true;
+    }
+
+    public Movie getOrCreateMovie(RecommendationResponseDTO content) {
+
+        if (content == null || content.tmdbId() == null
+                || content.mediaType() == null) {
+            return null;
+        }
+
+        Optional<Movie> existingMovie = repository.findByTmdbIdAndType(
+                content.tmdbId(),
+                content.mediaType()
+        );
+
+        if (existingMovie.isPresent()) {
+            return existingMovie.get();
+        }
+
+        Movie newMovie = new Movie();
+
+        newMovie.setTmdbId(content.tmdbId());
+        newMovie.setTitle(content.title());
+        newMovie.setPlot(content.overview());
+        newMovie.setPosterUrl(content.posterUrl());
+        newMovie.setVoteAverage(content.voteAverage());
+        newMovie.setType(content.mediaType());
+
+        if (content.releaseDate() != null
+                && content.releaseDate().length() >= 4) {
+            newMovie.setYear(content.releaseDate().substring(0, 4));
+        }
+
+        return repository.save(newMovie);
     }
 
 }

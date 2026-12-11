@@ -1,6 +1,6 @@
 package br.com.cinematch.dto.tmdb;
 
 public record TmdbGenre(
-    Long id,
+    Integer id,
     String name
 ) {}

@@ -84,4 +84,16 @@ public class MovieController {
 
         return ResponseEntity.noContent().build();
     }
+   /*  @PostMapping("/recommendation")
+    public ResponseEntity<MovieResponseDTO> saveRecommendation(
+            @RequestBody RecommendationResponseDTO content) {
+
+        Movie movie = service.getOrCreateMovie(content);
+
+        if (movie == null) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        return ResponseEntity.ok(convertToResponse(movie));
+    } */
 }

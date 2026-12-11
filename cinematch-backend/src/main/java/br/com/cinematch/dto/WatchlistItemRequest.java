@@ -1,5 +1,6 @@
 package br.com.cinematch.dto;
 
-public record WatchlistItemRequest(Long userId, Long movieId) {
-
-}
+public record WatchlistItemRequest(
+        Long userId,
+        RecommendationResponseDTO content
+) {}

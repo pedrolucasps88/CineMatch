@@ -23,10 +23,17 @@ public class RecommendationController {
 
 
     @GetMapping("/movies/{userId}")
-    public ResponseEntity<List<RecommendationResponseDTO>> getRecommendation(
+    public ResponseEntity<List<RecommendationResponseDTO>> getMoviesRecommendation(
         @PathVariable Long userId){
 
         return ResponseEntity.ok(recommendationService.getRecommendations(recommendationService.getCandidateMovies(userId), userId));
+    }
+
+    @GetMapping("/series/{userId}")
+    public ResponseEntity<List<RecommendationResponseDTO>> getSeriesRecommendation(
+        @PathVariable Long userId){
+
+        return ResponseEntity.ok(recommendationService.getRecommendations(recommendationService.getCandidateSeries(userId), userId));
     }
 
 }

@@ -37,11 +37,11 @@ public class RatingController {
     public ResponseEntity<Void> rateMovie(
             @RequestBody RatingRequest request) {
 
-        boolean success = service.rateMovie(
-            request.userId(),
-            request.movieId(),
-            request.type()
-        );
+        boolean success = service.rateContent(
+                request.userId(),
+                request.content(),
+                request.type()
+                );
 
         if (!success) {
             return ResponseEntity.badRequest().build();
