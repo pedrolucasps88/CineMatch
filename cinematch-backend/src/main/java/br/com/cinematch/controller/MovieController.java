@@ -54,9 +54,9 @@ public class MovieController {
 
     @GetMapping("/tmdb/{tmdbId}")
     public ResponseEntity<MovieResponseDTO> getMovieByTmdbId(
-            @PathVariable Long imdbId) {
+            @PathVariable Long tmdbId) {
 
-        Movie movie = service.getMovieByTmdbId(imdbId);
+        Movie movie = service.getMovieByTmdbId(tmdbId);
 
         if (movie == null) {
             return ResponseEntity.notFound().build();

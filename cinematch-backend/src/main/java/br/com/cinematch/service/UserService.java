@@ -72,6 +72,24 @@ public class UserService {
         }
     }
 
+    public User loginUser(String email, String password) {
+        if (email == null || email.isBlank() ||
+            password == null || password.isBlank()) {
+            return null;
+        }
+        User user = getUserByEmail(email);
+
+        if (user == null) {
+            return null;
+        }
+
+        if (encoder.matches(password, user.getPasswordHash())) {
+            return user;
+        }
+
+        return null;
+    }
+
     public boolean updateUser(Long id,String name,String bio,String pictureUrl){
         if(id == null || name == null || name.isBlank()){
         System.out.println("invalid data");

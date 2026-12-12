@@ -3,6 +3,7 @@ package br.com.cinematch.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.cinematch.dto.LoginUserRequest;
 import br.com.cinematch.dto.RegisterUserRequest;
 import br.com.cinematch.dto.UpdateUserRequest;
 import br.com.cinematch.dto.UserResponseDTO;
@@ -54,6 +55,22 @@ public class UserController {
         }
 
         return ResponseEntity.status(201).build();
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResponseDTO> login(
+            @RequestBody LoginUserRequest request) {
+
+        User user = service.loginUser(
+            request.email(),
+            request.password()
+        );
+
+        if (user == null) {
+            return ResponseEntity.status(401).build();
+        }
+
+        return ResponseEntity.ok(convertToResponse(user));
     }
 
     @GetMapping("/{id}")
