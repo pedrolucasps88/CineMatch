@@ -204,4 +204,13 @@ public class UserPreferenceService {
         System.out.println("Preference not found");
         return false;
     }
+
+
+    public boolean hasPreferences(Long userId) {
+        if (userId == null || !userRepository.existsById(userId)) {
+            return false;
+        }
+
+        return repository.existsByUserId(userId);
+    }
 }

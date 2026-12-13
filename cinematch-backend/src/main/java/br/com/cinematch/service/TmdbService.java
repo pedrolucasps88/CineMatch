@@ -11,6 +11,7 @@ import br.com.cinematch.dto.tmdb.TmdbGenreResponse;
 import br.com.cinematch.dto.tmdb.TmdbMovieDetails;
 import br.com.cinematch.dto.tmdb.TmdbSearchResponse;
 import br.com.cinematch.model.MediaType;
+import br.com.cinematch.dto.tmdb.TmdbVideoResponse;
 
 @Service
 public class TmdbService {
@@ -130,4 +131,40 @@ public class TmdbService {
                 .map(String::valueOf)
                 .collect(Collectors.joining("|"));
     }
+    
+    public TmdbVideoResponse getVideos(MediaType type, Long tmdbId) {
+
+        String endpoint = type == MediaType.MOVIE
+                ? "/movie/{id}/videos"
+                : "/tv/{id}/videos";
+
+        return tmdbRestClient.get()
+                .uri(endpoint + "?language=pt-BR", tmdbId)
+                .retrieve()
+                .body(TmdbVideoResponse.class);
+    }
+
+    public String getTrailerKey(MediaType type, Long tmdbId) {
+
+        TmdbVideoResponse response = getVideos(type, tmdbId);
+
+        if (response == null || response.results() == null) {
+            return null;
+        }
+
+        return response.results().stream()
+                .filter(video -> "YouTube".equalsIgnoreCase(video.site()))
+                .filter(video -> "Trailer".equalsIgnoreCase(video.type()))
+                .sorted((a, b) ->
+                    Boolean.compare(
+                        Boolean.TRUE.equals(b.official()),
+                        Boolean.TRUE.equals(a.official())
+                    )
+                )
+                .map(video -> video.key())
+                .findFirst()
+                .orElse(null);
+    }
 }
+
+

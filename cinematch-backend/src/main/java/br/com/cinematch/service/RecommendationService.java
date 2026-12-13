@@ -35,11 +35,15 @@ public class RecommendationService {
                 ? content.releaseDate()
                 : content.firstAirDate();
 
+        String posterUrl = content.posterPath() != null
+        ? "https://image.tmdb.org/t/p/w500" + content.posterPath()
+        : null;
+
         return new RecommendationResponseDTO(
                 content.id(),
                 title,
                 content.overview(),
-                content.posterPath(),
+                posterUrl,
                 releaseDate,
                 content.genreIds(),
                 content.voteAverage(),
@@ -85,7 +89,7 @@ public class RecommendationService {
         .toList();
 
     }
-    public List<RecommendationResponseDTO>getCandidateMovies(Long userId){
+    public List<RecommendationResponseDTO>getCandidateMovies(Long userId,int page){
         List<UserPreference> preferences = userPreferenceService.getUserPreferences(userId);
         TmdbGenreResponse movieGenres = tmdbService.getGenres(MediaType.MOVIE);
 
@@ -99,13 +103,13 @@ public class RecommendationService {
             .map(genre -> genre.id())
             .toList();
 
-        TmdbSearchResponse search = tmdbService.discoverMovies(genreIds, 1);
+        TmdbSearchResponse search = tmdbService.discoverMovies(genreIds, page);
         List<TmdbMovieResult> movies = search.results();
 
         return movies.stream().map(m->convertToRecommendation(m, MediaType.MOVIE)).toList();
     }
     
-    public List<RecommendationResponseDTO> getCandidateSeries(Long userId) {
+    public List<RecommendationResponseDTO> getCandidateSeries(Long userId,int page) {
 
         List<UserPreference> preferences = userPreferenceService.getUserPreferences(userId);
         TmdbGenreResponse tvGenres = tmdbService.getGenres(MediaType.SERIES);
@@ -120,7 +124,7 @@ public class RecommendationService {
             .map(genre -> genre.id())
             .toList();
 
-        TmdbSearchResponse search =tmdbService.discoverSeries(genreIds, 1);
+        TmdbSearchResponse search = tmdbService.discoverSeries(genreIds, page);
 
         List<TmdbMovieResult> series = search.results();
 

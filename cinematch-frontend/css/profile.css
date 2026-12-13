@@ -1,0 +1,261 @@
+
+/* PROFILE PAGE */
+
+.profile-container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: calc(100vh - 82px);
+    margin: auto;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.profile-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-intro h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: stretch;
+    gap: 25px;
+}
+
+.profile-intro p,
+.statistics-description {
+    color: var(--text-muted);
+    margin-top: 12px;
+}
+
+.status-message {
+    text-align: center;
+    color: var(--text-muted);
+    margin: 20px 0;
+}
+
+.status-message.error {
+    color: #ff6b6b;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.profile-picture-container {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+}
+
+.profile-picture-container img,
+#profile-picture-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.profile-picture-container img {
+    object-fit: cover;
+    display: none;
+}
+
+#profile-picture-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--border);
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.profile-basic-info h2 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.profile-basic-info p {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.profile-member-label {
+    color: var(--primary);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.profile-bio-section {
+    margin: 30px 0 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.profile-bio-section h3 {
+    margin-bottom: 10px;
+}
+
+.profile-bio-section p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.profile-button {
+    padding: 11px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.profile-button:hover {
+    opacity: .85;
+}
+
+.secondary-button {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* EDIT FORM */
+
+.edit-profile-form {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.edit-profile-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hidden {
+    display: none;
+}
+
+/* STATISTICS */
+
+.statistics-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.statistics-section h2 {
+    font-size: 1.7rem;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.statistic-card {
+    min-height: 140px;
+}
+
+.statistic-icon {
+    font-size: 1.5rem;
+}
+
+.statistic-card h3 {
+    font-size: 2rem;
+}
+
+.statistic-card p {
+    color: var(--text-muted);
+    font-size: .9rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .profile-container {
+        padding: 25px 15px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+}

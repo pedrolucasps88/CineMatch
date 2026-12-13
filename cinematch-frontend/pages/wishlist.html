@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMatch | Wishlist</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/wishlist.css">
+</head>
+
+<body>
+
+    <header class="home-header">
+        <nav class="home-navbar container">
+
+            <a href="home.html" class="logo">
+                <img src="../assets/logo.png" alt="CineMatch logo">
+            </a>
+
+            <div class="nav-links">
+                <a href="home.html" class="nav-button">Home</a>
+                <a href="profile.html" class="nav-button">
+                    Profile
+                </a>
+
+                <a href="wishlist.html" class="nav-button">
+                    Wishlist
+                </a>
+
+                <button id="logout-button" class="nav-button logout-button">
+                    Log out
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="wishlist-container">
+
+        <section class="wishlist-intro">
+            <h1>My Wishlist</h1>
+            <p>Keep track of the movies and series you want to watch.</p>
+        </section>
+
+        <p id="wishlist-message" class="status-message">
+            Loading your wishlist...
+        </p>
+
+        <div class="wishlist-filters">
+            <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="watched">Watched</option>
+                <option value="not-watched">Not watched</option>
+            </select>
+
+            <select id="type-filter">
+                <option value="all">All content</option>
+                <option value="MOVIE">Movies</option>
+                <option value="SERIES">Series</option>
+            </select>
+        </div>
+
+        <section id="wishlist-grid" class="wishlist-grid">
+            <!-- Wishlist cards will be loaded here -->
+        </section>
+
+    </main>
+
+    <!-- MOVIE DETAILS MODAL -->
+
+    <div id="movie-modal" class="movie-modal">
+
+        <div class="modal-content">
+
+            <button id="close-modal" class="close-modal">
+                &times;
+            </button>
+
+            <div class="modal-body">
+
+                <img id="detail-poster" src="" alt="Movie poster">
+
+                <div class="modal-details">
+
+                    <h2 id="detail-title"></h2>
+
+                    <p id="detail-meta" class="detail-meta"></p>
+
+                    <p id="detail-rating" class="detail-rating"></p>
+
+                    <p id="detail-genre" class="detail-genre"></p>
+
+                    <p id="detail-plot" class="detail-plot"></p>
+
+                    <button id="detail-trailer-button" class="trailer-button">
+                        ▶ Watch Trailer
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="trailer-modal" class="trailer-modal hidden">
+
+        <div class="trailer-content">
+
+            <button id="close-trailer" class="close-trailer">
+                &times;
+            </button>
+
+            <div id="trailer-player" class="trailer-player"></div>
+
+            <p id="trailer-message"></p>
+
+        </div>
+
+    </div>
+
+    <script src="../js/wishlist.js"></script>
+
+</body>
+</html>

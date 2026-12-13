@@ -12,5 +12,6 @@ public interface UserPreferenceRepository extends JpaRepository<UserPreference,L
     Optional<UserPreference> findByUserIdAndTmdbGenreId(Long userId, Integer tmdbGenreId);
     boolean existsByUserIdAndTmdbGenreId(
     Long userId, Integer tmdbGenreId);
+    boolean existsByUserId(Long userId);
 
 }

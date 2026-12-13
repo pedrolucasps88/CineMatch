@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch | Profile</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+
+    <header class="home-header">
+        <nav class="home-navbar container">
+            <a href="home.html" class="logo">
+                <img src="../assets/logo.png" alt="CineMatch logo">
+            </a>
+
+            <div class="nav-links">
+                <a href="home.html" class="nav-button">Home</a>
+                <a href="profile.html" class="nav-button">Profile</a>
+                <a href="wishlist.html" class="nav-button">Wishlist</a>
+                <button id="logout-button" class="nav-button logout-button">
+                    Log out
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+
+        <section class="profile-intro">
+            <h1>My Profile</h1>
+            <p>Manage your account and keep track of your movie journey.</p>
+        </section>
+
+        <p id="profile-message" class="status-message">
+            Loading your profile...
+        </p>
+        <div class="profile-layout">
+            <section class="profile-card">
+
+                <div class="profile-header">
+                    <div class="profile-picture-container">
+                        <img id="profile-picture"
+                            src=""
+                            alt="Profile picture">
+
+                        <div id="profile-picture-placeholder">
+                            <span id="profile-initials">?</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-basic-info">
+                        <h2 id="profile-name">Loading...</h2>
+                        <p id="profile-email"></p>
+                        <span class="profile-member-label">CineMatch member</span>
+                    </div>
+                </div>
+
+                <div class="profile-bio-section">
+                    <h3>About me</h3>
+                    <p id="profile-bio">No bio added yet.</p>
+                </div>
+
+                <button id="edit-profile-button" class="profile-button">
+                    Edit profile
+                </button>
+
+                <form id="edit-profile-form" class="edit-profile-form hidden">
+
+                    <div class="form-group">
+                        <label for="edit-name">Name</label>
+                        <input type="text" id="edit-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-bio">Bio</label>
+                        <textarea id="edit-bio" rows="4"
+                                placeholder="Tell us a little about yourself..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-picture">Profile picture URL</label>
+                        <input type="url" id="edit-picture"
+                            placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="edit-profile-actions">
+                        <button type="submit" class="profile-button">
+                            Save changes
+                        </button>
+
+                        <button type="button" id="cancel-edit-button"
+                                class="profile-button secondary-button">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+            </section>
+
+            <section class="statistics-section">
+                <h2>My Statistics</h2>
+                <p class="statistics-description">
+                    Your activity on CineMatch.
+                </p>
+
+                <div class="statistics-grid">
+
+                    <article class="statistic-card">
+                        <span class="statistic-icon">❤️</span>
+                        <h3 id="liked-count">—</h3>
+                        <p>Liked</p>
+                    </article>
+
+                    <article class="statistic-card">
+                        <span class="statistic-icon">👎</span>
+                        <h3 id="disliked-count">—</h3>
+                        <p>Disliked</p>
+                    </article>
+
+                    <article class="statistic-card">
+                        <span class="statistic-icon">✓</span>
+                        <h3 id="watched-count">—</h3>
+                        <p>Watched</p>
+                    </article>
+
+                    <article class="statistic-card">
+                        <span class="statistic-icon">🎬</span>
+                        <h3 id="wishlist-count">—</h3>
+                        <p>Wishlist</p>
+                    </article>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>

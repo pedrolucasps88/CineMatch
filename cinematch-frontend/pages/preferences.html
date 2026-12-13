@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Preferences | CineMatch</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/preferences.css">
+</head>
+
+<body>
+
+    <main class="preferences-container">
+
+        <header class="preferences-header">
+            <a href="" class="logo">
+                <img src="../assets/logo.png" alt="CineMatch logo">
+            </a>
+
+            <span class="step-indicator" id="stepIndicator">
+                STEP 1 OF 2
+            </span>
+        </header>
+
+        <section class="preferences-content">
+
+            <div class="preferences-intro">
+                <h1 id="preferencesTitle">What kind of movies do you like?</h1>
+
+                <p id="preferencesDescription">
+                    Tell us what you enjoy watching.
+                    This will help us find recommendations for you.
+                </p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div id="genresContainer" class="genres-container">
+                <!-- Genres will be loaded from TMDB using JavaScript -->
+            </div>
+
+            <div class="preferences-actions">
+
+                <button id="backButton" class="btn-secondary" hidden>
+                    Back
+                </button>
+
+                <button id="continueButton" class="btn-primary">
+                    Continue to series
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/preferences.js"></script>
+
+</body>
+</html>

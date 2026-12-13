@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMatch | Discover</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+
+<body>
+
+    <header class="home-header">
+        <nav class="home-navbar container">
+
+            <a href="home.html" class="logo">
+                <img src="../assets/logo.png" alt="CineMatch logo">
+            </a>
+
+            <div class="nav-links">
+                <a href="profile.html" class="nav-button">
+                    Profile
+                </a>
+
+                <a href="wishlist.html" class="nav-button">
+                    Wishlist
+                </a>
+
+                <button type="button" id="logout-button" class="nav-button logout-button">
+                    Log out
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="home-container">
+
+        <section class="intro-section">
+            <span class="eyebrow">YOUR PERSONAL MOVIE MATCH</span>
+
+            <h1>Find your next obsession.</h1>
+
+            <p>
+                Swipe right if you like it. Swipe left if you don't.
+            </p>
+        </section>
+
+        <section class="discovery-section">
+
+            <div class="media-toggle">
+                <button type="button" id="movies-button" class="toggle-button active">
+                    Movies
+                </button>
+
+                <button type="button" id="series-button" class="toggle-button">
+                    TV Shows
+                </button>
+            </div>
+
+            <p id="recommendation-message" class="status-message">
+                Loading recommendations...
+            </p>
+
+            <div id="recommendation-card" class="recommendation-card">
+
+                <div class="poster-container">
+                    <img id="movie-poster" src="" alt="Movie poster">
+                </div>
+
+                <div class="movie-details">
+
+                    <div class="movie-heading">
+                        <h2 id="movie-title"></h2>
+                        <span id="movie-rating"></span>
+                    </div>
+
+                    <div id="movie-meta" class="movie-meta"></div>
+
+                    <p id="movie-overview" class="movie-overview"></p>
+                    <button type="button" id="trailer-button" class="trailer-button">
+                        ▶ Watch Trailer
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="swipe-instructions">
+                <div class="swipe-option dislike-option">
+                    <span class="swipe-icon">←</span>
+                    <span>DISLIKE</span>
+                </div>
+
+                <p>Swipe the card or use your arrow keys</p>
+
+                <div class="swipe-option like-option">
+                    <span>LIKE</span>
+                    <span class="swipe-icon">→</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+        <div id="trailer-modal" class="trailer-modal hidden">
+
+        <div class="trailer-content">
+
+            <button id="close-trailer" class="close-trailer">
+                &times;
+            </button>
+
+            <div id="trailer-player" class="trailer-player"></div>
+
+            <p id="trailer-message"></p>
+
+        </div>
+
+    </div>
+
+    <script src="../js/home.js"></script>
+
+</body>
+</html>

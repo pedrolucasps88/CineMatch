@@ -26,6 +26,8 @@ public class WatchlistItemController {
             item.getMovie().getId(),
             item.getMovie().getTitle(),
             item.getMovie().getTmdbId(),
+            item.getMovie().getPosterUrl(),
+            item.getMovie().getType().name(),
             item.getAddedAt(),
             item.isWatched()
         );

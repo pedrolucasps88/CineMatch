@@ -1,0 +1,408 @@
+
+/* HOME PAGE */
+
+.home-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.home-navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.home-navbar .logo img {
+    height: 100px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-button {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.logout-button:hover {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+/* MAIN CONTENT */
+
+.home-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px 70px;
+}
+
+.intro-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro-section h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-top: 12px;
+}
+
+.intro-section p {
+    color: var(--text-muted);
+    margin-top: 12px;
+}
+
+/* MEDIA TOGGLE */
+
+.discovery-section {
+    max-width: 650px;
+    margin: auto;
+}
+
+.media-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.toggle-button {
+    padding: 11px 28px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.toggle-button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* RECOMMENDATION CARD */
+
+.recommendation-card {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    transition: transform 0.2s ease;
+}
+
+.recommendation-card:active {
+    cursor: grabbing;
+}
+
+.recommendation-card.swiping {
+    transition: none;
+}
+
+.poster-container {
+    width: 100%;
+    background: var(--background);
+}
+
+.poster-container img {
+    display: block;
+    width: 100%;
+    max-height: 720px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.movie-details {
+    padding: 25px;
+}
+
+.movie-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.movie-heading h2 {
+    font-size: 1.6rem;
+}
+
+#movie-rating {
+    white-space: nowrap;
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.movie-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.movie-overview {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+/* SWIPE INSTRUCTIONS */
+
+.swipe-instructions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 25px auto 0;
+    max-width: 540px;
+}
+
+.swipe-instructions p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.swipe-option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.swipe-icon {
+    font-size: 1.5rem;
+}
+
+.dislike-option {
+    color: #ff6b6b;
+}
+
+.like-option {
+    color: #4ade80;
+}
+
+/* STATUS */
+
+.status-message {
+    text-align: center;
+    color: var(--text-muted);
+    margin: 20px 0;
+}
+
+.status-message.error {
+    color: #ff6b6b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .home-navbar {
+        min-height: 70px;
+    }
+
+    .home-navbar .logo img {
+        height: 38px;
+    }
+
+    .nav-links {
+        gap: 6px;
+    }
+
+    .nav-button {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+
+    .home-container {
+        padding: 35px 12px 50px;
+    }
+
+    .movie-details {
+        padding: 18px;
+    }
+
+    .movie-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .swipe-instructions p {
+        max-width: 120px;
+    }
+
+    .swipe-option {
+        font-size: 0.7rem;
+    }
+}
+
+/* DESKTOP - FIT RECOMMENDATION ON SCREEN */
+
+@media (min-width: 768px) {
+
+    .home-container {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .intro-section {
+        margin-bottom: 18px;
+    }
+
+    .intro-section h1 {
+        font-size: 2.2rem;
+        margin-top: 5px;
+    }
+
+    .intro-section p {
+        margin-top: 6px;
+    }
+
+    .discovery-section {
+        max-width: 500px;
+    }
+
+    .media-toggle {
+        margin-bottom: 12px;
+    }
+
+    .recommendation-card {
+        max-width: 440px;
+    }
+
+    .poster-container img {
+        max-height: 390px;
+        aspect-ratio: 2 / 3;
+        object-fit: contain;
+    }
+
+    .movie-details {
+        padding: 14px 18px;
+    }
+
+    .movie-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .movie-meta {
+        margin-top: 5px;
+    }
+
+    .movie-overview {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        margin-top: 8px;
+    }
+
+    .swipe-instructions {
+        margin-top: 12px;
+    }
+}
+
+/* TRAILER BUTTON */
+
+.trailer-button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.trailer-button:hover {
+    opacity: 0.85;
+}
+
+/* TRAILER MODAL */
+
+.trailer-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.trailer-modal.hidden {
+    display: none;
+}
+
+.trailer-content {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    padding: 45px 15px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.close-trailer {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.trailer-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.trailer-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#trailer-message {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--text-muted);
+}

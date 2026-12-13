@@ -40,7 +40,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> registerUser(@RequestBody RegisterUserRequest request) {
+    public ResponseEntity<UserResponseDTO> registerUser(@RequestBody RegisterUserRequest request) {
         
         boolean success = service.registerUser(
             request.name(),
@@ -50,11 +50,17 @@ public class UserController {
             request.pictureUrl()
         );
 
-        if (!success) {
+         if (!success) {
             return ResponseEntity.badRequest().build();
         }
 
-        return ResponseEntity.status(201).build();
+        User user = service.getUserByEmail(request.email());
+
+        if (user == null) {
+            return ResponseEntity.internalServerError().build();
+        }
+
+        return ResponseEntity.status(201).body(convertToResponse(user));
     }
 
     @PostMapping("/login")

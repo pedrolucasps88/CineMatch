@@ -73,6 +73,13 @@ public class UserPreferenceController {
         .map(p-> convertToResponse(p)).toList());
     }
 
+    @GetMapping("/{userId}/exists")
+    public ResponseEntity<Boolean> hasPreferences(
+            @PathVariable Long userId) {
+
+        return ResponseEntity.ok(service.hasPreferences(userId));
+    }
+
     @PutMapping("/{userId}")
     public ResponseEntity<Void> updatePreferenceWeight(
             @PathVariable Long userId,

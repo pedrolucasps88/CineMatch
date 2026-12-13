@@ -9,15 +9,19 @@ import org.springframework.web.bind.annotation.*;
 import br.com.cinematch.dto.MovieResponseDTO;
 import br.com.cinematch.model.Movie;
 import br.com.cinematch.service.MovieService;
+import br.com.cinematch.model.MediaType;
+import br.com.cinematch.service.TmdbService;
 
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
 
     private final MovieService service;
+    private final TmdbService tmdbService;
 
-    public MovieController(MovieService service) {
+    public MovieController(MovieService service, TmdbService tmdbService) {
         this.service = service;
+        this.tmdbService = tmdbService;
     }
 
      private MovieResponseDTO convertToResponse(Movie movie) {
@@ -84,16 +88,18 @@ public class MovieController {
 
         return ResponseEntity.noContent().build();
     }
-   /*  @PostMapping("/recommendation")
-    public ResponseEntity<MovieResponseDTO> saveRecommendation(
-            @RequestBody RecommendationResponseDTO content) {
 
-        Movie movie = service.getOrCreateMovie(content);
+    @GetMapping("/tmdb/{tmdbId}/trailer")
+    public ResponseEntity<String> getTrailer(
+            @PathVariable Long tmdbId,
+            @RequestParam MediaType type) {
 
-        if (movie == null) {
-            return ResponseEntity.badRequest().build();
+        String trailerKey = tmdbService.getTrailerKey(type, tmdbId);
+
+        if (trailerKey == null) {
+            return ResponseEntity.notFound().build();
         }
 
-        return ResponseEntity.ok(convertToResponse(movie));
-    } */
+        return ResponseEntity.ok(trailerKey);
+    }
 }
