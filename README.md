@@ -227,13 +227,13 @@ cd cinematch-backend
 On Windows:
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+mvnw.cmd -Dspring-boot.run.workingDirectory=.. spring-boot:run
 ```
 
 On Linux or macOS:
 
 ```bash
-./mvnw spring-boot:run
+./mvnw -Dspring-boot.run.workingDirectory=.. spring-boot:run
 ```
 
 The backend will start at:
